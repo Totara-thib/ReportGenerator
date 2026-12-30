@@ -1,0 +1,25 @@
+# What differs from Plumber's defaults for .github/workflows/plumber.yml:
+# https://github.com/getplumber/plumber/blob/main/defaultConfig/.plumber.yaml
+extends: plumber:default
+version: "2.0"
+
+github:
+  controls:
+    # The actions the publish job in ci.yml already uses
+    githubActionMustComeFromAuthorizedSources:
+      includePlumberDefaults: true
+      trustedGithubActions:
+        - softprops/action-gh-release
+        - SamKirkland/FTP-Deploy-Action
+        - jessehouwing/azdo-marketplace
+
+    # The next two checks read repository settings (Settings > Rules > Rulesets).
+    # Delete this block once a ruleset on main blocks force pushes.
+    branchMustBeProtected:
+      enabled: false
+
+    # Once a ruleset on all tags restricts updates and deletions, replace
+    # "enabled: false" with "requireCreationRestricted: false". The publish job
+    # creates the release tag, so tag creation has to stay open.
+    tagMustBeProtected:
+      enabled: false
